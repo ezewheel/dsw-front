@@ -2,6 +2,10 @@
   padding-block: 3rem;
 }
 
+.home-loading {
+  padding-block: calc(var(--navbar-height) + 2rem) 3rem;
+}
+
 .home-sections > * + * {
   margin-top: 3rem;
   padding-top: 3rem;
