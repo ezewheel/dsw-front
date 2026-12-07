@@ -1,0 +1,51 @@
+.favorite-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.favorite-button-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.favorite-button-heart:hover:not(:disabled) {
+  background: rgb(0 0 0 / 0.75);
+  transform: scale(1.08);
+}
+
+.favorite-button-heart:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.favorite-button-active {
+  color: var(--accent);
+}
+
+.favorite-button-error {
+  max-width: 14rem;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fca5a5;
+  font-size: 0.8125rem;
+  text-align: right;
+}

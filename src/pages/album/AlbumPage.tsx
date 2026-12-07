@@ -52,6 +52,8 @@ const AlbumPage = () => {
     <div className="app-container detail-page">
       <div className="detail-top detail-top-reversed">
         <DetailHero
+          entityType="album"
+          externalId={album.externalId}
           image={album.cover}
           title={album.title}
           rating={album.averageRating}

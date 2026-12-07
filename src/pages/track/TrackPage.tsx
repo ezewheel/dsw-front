@@ -66,6 +66,8 @@ const TrackPage = () => {
     <div className="app-container detail-page">
       <div className="detail-top detail-top-reversed">
         <DetailHero
+          entityType="track"
+          externalId={track.externalId}
           image={track.album.cover}
           title={track.title}
           rating={track.averageRating}

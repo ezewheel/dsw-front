@@ -56,6 +56,8 @@ const ArtistPage = () => {
     <div className="app-container detail-page">
       <div className="detail-top detail-top-compact">
         <DetailHero
+          entityType="artist"
+          externalId={artist.externalId}
           image={artist.cover}
           title={artist.name}
           rating={artist.averageRating}
