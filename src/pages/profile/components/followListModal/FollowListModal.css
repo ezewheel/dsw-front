@@ -1,0 +1,24 @@
+.follow-list {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.follow-list-loading {
+  opacity: 0.5;
+}
+
+.follow-list .pagination {
+  margin-top: 1rem;
+}
+
+.follow-list-action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}

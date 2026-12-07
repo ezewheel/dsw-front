@@ -6,7 +6,7 @@ type ResultItemProps = {
   path: string;
   image: string | null;
   title: string;
-  meta: string;
+  meta?: string;
   onClick?: () => void;
   action?: ReactNode;
 };
@@ -30,7 +30,7 @@ const ResultItem = ({
       )}
       <div className="result-item-info">
         <div className="result-item-title">{title}</div>
-        <div className="result-item-meta">{meta}</div>
+        {meta && <div className="result-item-meta">{meta}</div>}
       </div>
     </Link>
     {action}

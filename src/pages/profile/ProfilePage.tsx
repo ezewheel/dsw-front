@@ -42,10 +42,7 @@ const OwnProfile = () => {
           email={user.email}
         >
           {profile && (
-            <ProfileStats
-              reviewsCount={profile.interactionsCount}
-              createdAt={profile.createdAt}
-            />
+            <ProfileStats user={profile} onUnfollow={reloadProfile} />
           )}
         </ProfileHeader>
         <div className="profile-settings">
@@ -100,10 +97,7 @@ const UserProfile = ({ id }: { id: string }) => {
     <div className="app-container profile-page">
       <div className="profile-overview">
         <ProfileHeader eyebrow="Perfil" nickname={user.nickname}>
-          <ProfileStats
-            reviewsCount={user.interactionsCount}
-            createdAt={user.createdAt}
-          />
+          <ProfileStats user={user} />
           <FollowButton user={user} onChange={reload} />
           {canBan && (
             <BanUserButton user={user} onBanned={() => setBanned(true)} />

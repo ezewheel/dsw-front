@@ -7,6 +7,7 @@ import { useAuthModals } from "../../../../components/authModals/auth-modals-con
 import ConfirmModal from "../../../../components/confirmModal/ConfirmModal";
 import { useAuth } from "../../../../context/auth-context";
 import { useFetch } from "../../../../hooks/useFetch";
+import { unfollowMessage } from "../../../../utils/confirm-messages";
 import "./FollowButton.css";
 
 type FollowButtonProps = {
@@ -80,7 +81,7 @@ const FollowButton = ({ user, onChange }: FollowButtonProps) => {
       {confirming && (
         <ConfirmModal
           title="Dejar de seguir"
-          message={`¿Querés dejar de seguir a ${user.nickname}?`}
+          message={unfollowMessage(user.nickname)}
           confirmLabel="Dejar de seguir"
           onConfirm={() =>
             changeFollow(unfollowUser, "No se pudo dejar de seguir al usuario.")
