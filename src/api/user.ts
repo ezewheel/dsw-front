@@ -12,6 +12,7 @@ export type UserDetail = UserSummary & {
   interactionsCount: number;
   followersCount: number;
   followingCount: number;
+  favoritesCount: number;
   createdAt: string;
 };
 
@@ -20,6 +21,7 @@ export type UserProfile = UserSummary & {
   interactionsCount: number;
   followersCount: number;
   followingCount: number;
+  favoritesCount: number;
   createdAt: string;
 };
 

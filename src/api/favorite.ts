@@ -1,5 +1,18 @@
 import api from "./client";
 import type { MusicalEntityType } from "./musical-entity";
+import type { Page, ReviewedEntity } from "./reviews";
+
+export const getUserFavorites = async (
+  userId: number,
+  type: MusicalEntityType,
+  options: { page: number; pageSize: number },
+): Promise<Page<ReviewedEntity>> => {
+  const { data } = await api.get<Page<ReviewedEntity>>(
+    `/favorite/user/${userId}`,
+    { params: { type, ...options } },
+  );
+  return data;
+};
 
 export const isFavorite = async (
   type: MusicalEntityType,

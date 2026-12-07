@@ -1,18 +1,30 @@
 import { useState } from "react";
-import { FaCalendarAlt, FaCommentDots, FaUserFriends } from "react-icons/fa";
+import {
+  FaCalendarAlt,
+  FaCommentDots,
+  FaHeart,
+  FaUserFriends,
+} from "react-icons/fa";
 import type { FollowList } from "../../../../api/follow";
 import type { UserDetail, UserProfile } from "../../../../api/user";
 import { formatCount, formatDate } from "../../../../utils/format";
 import FollowListModal from "../followListModal/FollowListModal";
+import FavoritesModal from "../favoritesModal/FavoritesModal";
 import "./ProfileStats.css";
 
 type ProfileStatsProps = {
   user: UserDetail | UserProfile;
   onUnfollow?: () => void;
+  onFavoriteRemoved?: () => void;
 };
 
-const ProfileStats = ({ user, onUnfollow }: ProfileStatsProps) => {
+const ProfileStats = ({
+  user,
+  onUnfollow,
+  onFavoriteRemoved,
+}: ProfileStatsProps) => {
   const [openList, setOpenList] = useState<FollowList | null>(null);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
 
   return (
     <>
@@ -40,6 +52,16 @@ const ProfileStats = ({ user, onUnfollow }: ProfileStatsProps) => {
           </button>
         </li>
         <li className="profile-stats-item">
+          <FaHeart className="profile-stats-icon" aria-hidden="true" />
+          <button
+            type="button"
+            className="profile-stats-link"
+            onClick={() => setFavoritesOpen(true)}
+          >
+            {formatCount(user.favoritesCount, "favorito", "favoritos")}
+          </button>
+        </li>
+        <li className="profile-stats-item">
           <FaCalendarAlt className="profile-stats-icon" aria-hidden="true" />
           Miembro desde el {formatDate(user.createdAt)}
         </li>
@@ -50,6 +72,13 @@ const ProfileStats = ({ user, onUnfollow }: ProfileStatsProps) => {
           list={openList}
           onUnfollow={onUnfollow}
           onClose={() => setOpenList(null)}
+        />
+      )}
+      {favoritesOpen && (
+        <FavoritesModal
+          userId={user.id}
+          onFavoriteRemoved={onFavoriteRemoved}
+          onClose={() => setFavoritesOpen(false)}
         />
       )}
     </>

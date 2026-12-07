@@ -1,0 +1,73 @@
+.favorites-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.favorites-tab {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.favorites-tab:hover {
+  background: var(--bg-overlay);
+  color: var(--text);
+}
+
+.favorites-tab[aria-selected="true"] {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-end));
+  color: #fff;
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.favorites-list-loading {
+  opacity: 0.5;
+}
+
+.favorites-list .pagination {
+  margin-top: 1rem;
+}
+
+.favorites-list-remove {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: 0.5rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.favorites-list-remove:hover:not(:disabled) {
+  background: var(--bg-overlay-strong);
+}
+
+.favorites-list-remove:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

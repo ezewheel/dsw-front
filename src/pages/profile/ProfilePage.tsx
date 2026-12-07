@@ -42,7 +42,11 @@ const OwnProfile = () => {
           email={user.email}
         >
           {profile && (
-            <ProfileStats user={profile} onUnfollow={reloadProfile} />
+            <ProfileStats
+              user={profile}
+              onUnfollow={reloadProfile}
+              onFavoriteRemoved={reloadProfile}
+            />
           )}
         </ProfileHeader>
         <div className="profile-settings">
