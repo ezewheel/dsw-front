@@ -5,6 +5,7 @@ import TrackList from "../../components/trackList/TrackList";
 import AlbumCarousel from "./components/albumCarousel/AlbumCarousel";
 import EntityReviews from "../../components/entityReviews/EntityReviews";
 import DetailHero from "../../components/detailHero/DetailHero";
+import FavoriteButton from "../../components/favoriteButton/FavoriteButton";
 import DetailMetaItem from "../../components/detailMetaItem/DetailMetaItem";
 import ReviewCallToAction from "../../components/reviewCallToAction/ReviewCallToAction";
 import NotFound from "../../components/notFound/NotFound";
@@ -56,8 +57,6 @@ const ArtistPage = () => {
     <div className="app-container detail-page">
       <div className="detail-top detail-top-compact">
         <DetailHero
-          entityType="artist"
-          externalId={artist.externalId}
           image={artist.cover}
           title={artist.name}
           rating={artist.averageRating}
@@ -70,6 +69,7 @@ const ArtistPage = () => {
               {formatCount(artist.ratingsCount, "reseña", "reseñas")}
             </DetailMetaItem>
           </div>
+          <FavoriteButton entityType="artist" externalId={artist.externalId} />
           <ReviewCallToAction ownReview={ownReview} />
         </DetailHero>
 

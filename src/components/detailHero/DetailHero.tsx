@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
-import type { MusicalEntityType } from "../../api/musical-entity";
 import AverageRating from "../averageRating/AverageRating";
-import FavoriteButton from "../favoriteButton/FavoriteButton";
 import "./DetailHero.css";
 
 type DetailHeroProps = {
-  entityType: MusicalEntityType;
-  externalId: string;
   image: string;
   title: string;
   rating: number | null;
@@ -14,8 +10,6 @@ type DetailHeroProps = {
 };
 
 const DetailHero = ({
-  entityType,
-  externalId,
   image,
   title,
   rating,
@@ -28,7 +22,6 @@ const DetailHero = ({
         <h1>{title}</h1>
         <AverageRating value={rating} size="lg" />
       </div>
-      <FavoriteButton entityType={entityType} externalId={externalId} />
     </div>
     {children}
   </header>
