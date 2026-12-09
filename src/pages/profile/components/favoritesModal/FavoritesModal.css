@@ -46,7 +46,7 @@
   margin-top: 1rem;
 }
 
-.favorites-list-remove {
+.favorites-list-toggle {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -63,11 +63,11 @@
   transition: background-color 0.15s ease;
 }
 
-.favorites-list-remove:hover:not(:disabled) {
+.favorites-list-toggle:hover:not(:disabled) {
   background: var(--bg-overlay-strong);
 }
 
-.favorites-list-remove:disabled {
+.favorites-list-toggle:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

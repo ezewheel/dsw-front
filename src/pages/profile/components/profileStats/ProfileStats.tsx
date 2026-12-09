@@ -15,13 +15,13 @@ import "./ProfileStats.css";
 type ProfileStatsProps = {
   user: UserDetail | UserProfile;
   onFollowChange?: () => void;
-  onFavoriteRemoved?: () => void;
+  onFavoritesChange?: () => void;
 };
 
 const ProfileStats = ({
   user,
   onFollowChange,
-  onFavoriteRemoved,
+  onFavoritesChange,
 }: ProfileStatsProps) => {
   const [openList, setOpenList] = useState<FollowList | null>(null);
   const [favoritesOpen, setFavoritesOpen] = useState(false);
@@ -77,7 +77,7 @@ const ProfileStats = ({
       {favoritesOpen && (
         <FavoritesModal
           userId={user.id}
-          onFavoriteRemoved={onFavoriteRemoved}
+          onFavoritesChange={onFavoritesChange}
           onClose={() => setFavoritesOpen(false)}
         />
       )}

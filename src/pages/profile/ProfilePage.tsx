@@ -45,7 +45,7 @@ const OwnProfile = () => {
             <ProfileStats
               user={profile}
               onFollowChange={reloadProfile}
-              onFavoriteRemoved={reloadProfile}
+              onFavoritesChange={reloadProfile}
             />
           )}
         </ProfileHeader>
