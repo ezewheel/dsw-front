@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
-import { FaUserMinus } from "react-icons/fa";
+import { FaUserMinus, FaUserPlus } from "react-icons/fa";
 import { getErrorMessage } from "../../../../api/client";
 import {
+  followUser,
   getFollowList,
   unfollowUser,
   type FollowList,
@@ -26,56 +27,73 @@ const LIST_TEXTS: Record<FollowList, { title: string; empty: string }> = {
 type FollowListModalProps = {
   userId: number;
   list: FollowList;
-  onUnfollow?: () => void;
+  onFollowChange?: () => void;
   onClose: () => void;
 };
 
 const FollowListModal = ({
   userId,
   list,
-  onUnfollow,
+  onFollowChange,
   onClose,
 }: FollowListModalProps) => {
-  const { listRef, page, changePage, data, loading, error, reload } =
-    usePagedReviews(
-      useCallback(
-        (page: number) =>
-          getFollowList(userId, list, { page, pageSize: PAGE_SIZE }),
-        [userId, list],
-      ),
-    );
+  const { listRef, page, changePage, data, loading, error } = usePagedReviews(
+    useCallback(
+      (page: number) =>
+        getFollowList(userId, list, { page, pageSize: PAGE_SIZE }),
+      [userId, list],
+    ),
+  );
   const [pendingUnfollow, setPendingUnfollow] = useState<UserSummary | null>(
     null,
   );
-  const [unfollowError, setUnfollowError] = useState("");
+  const [unfollowedIds, setUnfollowedIds] = useState<Set<number>>(
+    () => new Set(),
+  );
+  const [pendingId, setPendingId] = useState<number | null>(null);
+  const [followChanged, setFollowChanged] = useState(false);
+  const [followError, setFollowError] = useState("");
   const texts = LIST_TEXTS[list];
-  const canUnfollow = list === "following" && onUnfollow;
+  const canUnfollow = list === "following" && onFollowChange;
 
-  const confirmUnfollow = async () => {
-    if (!pendingUnfollow || !onUnfollow) return;
-    const followed = pendingUnfollow;
+  const changeFollow = async (followed: UserSummary, unfollow: boolean) => {
     setPendingUnfollow(null);
-    setUnfollowError("");
+    setPendingId(followed.id);
+    setFollowError("");
 
     try {
-      await unfollowUser(followed.id);
-      reload();
-      onUnfollow();
-    } catch (unfollowFailure) {
-      setUnfollowError(
+      await (unfollow ? unfollowUser : followUser)(followed.id);
+      setUnfollowedIds((ids) => {
+        const nextIds = new Set(ids);
+        if (unfollow) nextIds.add(followed.id);
+        else nextIds.delete(followed.id);
+        return nextIds;
+      });
+      setFollowChanged(true);
+    } catch (followFailure) {
+      setFollowError(
         getErrorMessage(
-          unfollowFailure,
-          "No se pudo dejar de seguir al usuario.",
+          followFailure,
+          unfollow
+            ? "No se pudo dejar de seguir al usuario."
+            : "No se pudo seguir al usuario.",
         ),
       );
+    } finally {
+      setPendingId(null);
     }
   };
 
+  const close = () => {
+    if (followChanged) onFollowChange?.();
+    onClose();
+  };
+
   return (
-    <Modal title={texts.title} onClose={onClose}>
-      {unfollowError && (
+    <Modal title={texts.title} onClose={close}>
+      {followError && (
         <div className="alert alert-danger" role="alert">
-          {unfollowError}
+          {followError}
         </div>
       )}
       <div
@@ -99,17 +117,30 @@ const FollowListModal = ({
                 image={null}
                 title={user.nickname}
                 action={
-                  canUnfollow && (
+                  canUnfollow &&
+                  (unfollowedIds.has(user.id) ? (
+                    <button
+                      type="button"
+                      className="app-btn app-btn-primary follow-list-action"
+                      onClick={() => changeFollow(user, false)}
+                      disabled={pendingId === user.id}
+                      aria-label={`Seguir a ${user.nickname}`}
+                    >
+                      <FaUserPlus aria-hidden="true" />
+                      Seguir
+                    </button>
+                  ) : (
                     <button
                       type="button"
                       className="app-btn app-btn-secondary follow-list-action"
                       onClick={() => setPendingUnfollow(user)}
+                      disabled={pendingId === user.id}
                       aria-label={`Dejar de seguir a ${user.nickname}`}
                     >
                       <FaUserMinus aria-hidden="true" />
                       Dejar de seguir
                     </button>
-                  )
+                  ))
                 }
               />
             ))}
@@ -126,7 +157,7 @@ const FollowListModal = ({
           title="Dejar de seguir"
           message={unfollowMessage(pendingUnfollow.nickname)}
           confirmLabel="Dejar de seguir"
-          onConfirm={confirmUnfollow}
+          onConfirm={() => changeFollow(pendingUnfollow, true)}
           onCancel={() => setPendingUnfollow(null)}
         />
       )}

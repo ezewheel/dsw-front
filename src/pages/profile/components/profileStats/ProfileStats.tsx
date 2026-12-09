@@ -14,13 +14,13 @@ import "./ProfileStats.css";
 
 type ProfileStatsProps = {
   user: UserDetail | UserProfile;
-  onUnfollow?: () => void;
+  onFollowChange?: () => void;
   onFavoriteRemoved?: () => void;
 };
 
 const ProfileStats = ({
   user,
-  onUnfollow,
+  onFollowChange,
   onFavoriteRemoved,
 }: ProfileStatsProps) => {
   const [openList, setOpenList] = useState<FollowList | null>(null);
@@ -70,7 +70,7 @@ const ProfileStats = ({
         <FollowListModal
           userId={user.id}
           list={openList}
-          onUnfollow={onUnfollow}
+          onFollowChange={onFollowChange}
           onClose={() => setOpenList(null)}
         />
       )}
