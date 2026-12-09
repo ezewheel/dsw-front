@@ -12,6 +12,13 @@
   opacity: 0.5;
 }
 
+.feed-welcome-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 @media (max-width: 575.98px) {
   .feed {
     padding-top: calc(var(--navbar-height) + 1.25rem);

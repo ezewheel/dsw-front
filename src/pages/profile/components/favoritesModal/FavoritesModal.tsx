@@ -1,7 +1,11 @@
 import { useCallback, useState } from "react";
-import { FaHeart } from "react-icons/fa";
+import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { getErrorMessage } from "../../../../api/client";
-import { getUserFavorites, removeFavorite } from "../../../../api/favorite";
+import {
+  addFavorite,
+  getUserFavorites,
+  removeFavorite,
+} from "../../../../api/favorite";
 import type { MusicalEntityType } from "../../../../api/musical-entity";
 import type { ReviewedEntity } from "../../../../api/reviews";
 import Modal from "../../../../components/modal/Modal";
@@ -25,19 +29,22 @@ const FAVORITE_TABS: FavoriteTab[] = [
   { type: "artist", label: "Artistas", empty: "No hay artistas favoritos." },
 ];
 
+const favoriteKey = (entity: ReviewedEntity) =>
+  `${entity.type}-${entity.externalId}`;
+
 type FavoritesModalProps = {
   userId: number;
-  onFavoriteRemoved?: () => void;
+  onFavoritesChange?: () => void;
   onClose: () => void;
 };
 
 const FavoritesModal = ({
   userId,
-  onFavoriteRemoved,
+  onFavoritesChange,
   onClose,
 }: FavoritesModalProps) => {
   const [tab, setTab] = useState(FAVORITE_TABS[0]);
-  const { listRef, page, setPage, changePage, data, loading, error, reload } =
+  const { listRef, page, setPage, changePage, data, loading, error } =
     usePagedReviews(
       useCallback(
         (page: number) =>
@@ -45,34 +52,57 @@ const FavoritesModal = ({
         [userId, tab],
       ),
     );
-  const [removing, setRemoving] = useState(false);
-  const [removeError, setRemoveError] = useState("");
+  const [removedKeys, setRemovedKeys] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [pendingKey, setPendingKey] = useState<string | null>(null);
+  const [favoritesChanged, setFavoritesChanged] = useState(false);
+  const [favoriteError, setFavoriteError] = useState("");
 
   const selectTab = (nextTab: FavoriteTab) => {
     setTab(nextTab);
     setPage(1);
-    setRemoveError("");
+    setFavoriteError("");
   };
 
-  const remove = async (entity: ReviewedEntity) => {
-    setRemoving(true);
-    setRemoveError("");
+  const changeFavorite = async (entity: ReviewedEntity, remove: boolean) => {
+    const key = favoriteKey(entity);
+    setPendingKey(key);
+    setFavoriteError("");
 
     try {
-      await removeFavorite(entity.type, entity.externalId);
-      reload();
-      onFavoriteRemoved?.();
-    } catch (removeFailure) {
-      setRemoveError(
-        getErrorMessage(removeFailure, "No se pudo quitar de favoritos."),
+      await (remove ? removeFavorite : addFavorite)(
+        entity.type,
+        entity.externalId,
+      );
+      setRemovedKeys((keys) => {
+        const nextKeys = new Set(keys);
+        if (remove) nextKeys.add(key);
+        else nextKeys.delete(key);
+        return nextKeys;
+      });
+      setFavoritesChanged(true);
+    } catch (favoriteFailure) {
+      setFavoriteError(
+        getErrorMessage(
+          favoriteFailure,
+          remove
+            ? "No se pudo quitar de favoritos."
+            : "No se pudo agregar a favoritos.",
+        ),
       );
     } finally {
-      setRemoving(false);
+      setPendingKey(null);
     }
   };
 
+  const close = () => {
+    if (favoritesChanged) onFavoritesChange?.();
+    onClose();
+  };
+
   return (
-    <Modal title="Favoritos" onClose={onClose}>
+    <Modal title="Favoritos" onClose={close}>
       <div className="favorites-tabs" role="tablist">
         {FAVORITE_TABS.map((favoriteTab) => (
           <button
@@ -87,9 +117,9 @@ const FavoritesModal = ({
           </button>
         ))}
       </div>
-      {removeError && (
+      {favoriteError && (
         <div className="alert alert-danger" role="alert">
-          {removeError}
+          {favoriteError}
         </div>
       )}
       <div
@@ -109,24 +139,36 @@ const FavoritesModal = ({
           <>
             {data.items.map((entity) => {
               const title = entity.title ?? "Contenido no disponible";
+              const key = favoriteKey(entity);
+              const removed = removedKeys.has(key);
               return (
                 <ResultItem
-                  key={entity.externalId}
+                  key={key}
                   path={entityPath(entity.type, entity.externalId)}
                   image={entity.cover}
                   title={title}
                   meta={entity.artist ?? undefined}
                   action={
-                    onFavoriteRemoved && (
+                    onFavoritesChange && (
                       <button
                         type="button"
-                        className="favorites-list-remove"
-                        onClick={() => remove(entity)}
-                        disabled={removing || loading}
-                        aria-label={`Quitar ${title} de favoritos`}
-                        title="Quitar de favoritos"
+                        className="favorites-list-toggle"
+                        onClick={() => changeFavorite(entity, !removed)}
+                        disabled={pendingKey === key}
+                        aria-label={
+                          removed
+                            ? `Agregar ${title} a favoritos`
+                            : `Quitar ${title} de favoritos`
+                        }
+                        title={
+                          removed ? "Agregar a favoritos" : "Quitar de favoritos"
+                        }
                       >
-                        <FaHeart aria-hidden="true" />
+                        {removed ? (
+                          <FaRegHeart aria-hidden="true" />
+                        ) : (
+                          <FaHeart aria-hidden="true" />
+                        )}
                       </button>
                     )
                   }

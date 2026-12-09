@@ -51,29 +51,28 @@ const FavoriteButton = ({ entityType, externalId }: FavoriteButtonProps) => {
     }
   };
 
-  const label = favorite ? "Quitar de favoritos" : "Agregar a favoritos";
-
   return (
     <div className="favorite-button">
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          {error}
+        </div>
+      )}
       <button
         type="button"
-        className={`favorite-button-heart${favorite ? " favorite-button-active" : ""}`}
+        className={`app-btn app-btn-secondary app-btn-block favorite-button-toggle${favorite ? " favorite-button-active" : ""}`}
         onClick={user ? toggleFavorite : openLogin}
         disabled={pending || loading}
-        aria-label={label}
-        title={label}
+        aria-pressed={Boolean(favorite)}
+        title={favorite ? "Quitar de favoritos" : undefined}
       >
         {favorite ? (
-          <FaHeart aria-hidden="true" />
+          <FaHeart className="favorite-button-icon" aria-hidden="true" />
         ) : (
-          <FaRegHeart aria-hidden="true" />
+          <FaRegHeart className="favorite-button-icon" aria-hidden="true" />
         )}
+        {favorite ? "En tus favoritos" : "Agregar a favoritos"}
       </button>
-      {error && (
-        <p className="favorite-button-error" role="alert">
-          {error}
-        </p>
-      )}
     </div>
   );
 };

@@ -4,6 +4,7 @@ import { getAlbumDetail } from "../../api/musical-entity";
 import EntityReviews from "../../components/entityReviews/EntityReviews";
 import TrackList from "../../components/trackList/TrackList";
 import DetailHero from "../../components/detailHero/DetailHero";
+import FavoriteButton from "../../components/favoriteButton/FavoriteButton";
 import DetailMetaItem from "../../components/detailMetaItem/DetailMetaItem";
 import ReviewCallToAction from "../../components/reviewCallToAction/ReviewCallToAction";
 import NotFound from "../../components/notFound/NotFound";
@@ -52,8 +53,6 @@ const AlbumPage = () => {
     <div className="app-container detail-page">
       <div className="detail-top detail-top-reversed">
         <DetailHero
-          entityType="album"
-          externalId={album.externalId}
           image={album.cover}
           title={album.title}
           rating={album.averageRating}
@@ -75,6 +74,7 @@ const AlbumPage = () => {
               {formatCount(album.ratingsCount, "reseña", "reseñas")}
             </DetailMetaItem>
           </div>
+          <FavoriteButton entityType="album" externalId={album.externalId} />
           <ReviewCallToAction ownReview={ownReview} />
         </DetailHero>
 
