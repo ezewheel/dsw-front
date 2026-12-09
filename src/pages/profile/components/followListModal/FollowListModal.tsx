@@ -19,9 +19,20 @@ import "./FollowListModal.css";
 
 const PAGE_SIZE = 10;
 
-const LIST_TEXTS: Record<FollowList, { title: string; empty: string }> = {
-  followers: { title: "Seguidores", empty: "Todavía no tiene seguidores." },
-  following: { title: "Seguidos", empty: "Todavía no sigue a nadie." },
+const LIST_TEXTS: Record<
+  FollowList,
+  { title: string; empty: string; ownEmpty: string }
+> = {
+  followers: {
+    title: "Seguidores",
+    empty: "Todavía no tiene seguidores.",
+    ownEmpty: "Todavía no tenés seguidores.",
+  },
+  following: {
+    title: "Seguidos",
+    empty: "Todavía no sigue a nadie.",
+    ownEmpty: "Todavía no seguís a nadie.",
+  },
 };
 
 type FollowListModalProps = {
@@ -54,7 +65,8 @@ const FollowListModal = ({
   const [followChanged, setFollowChanged] = useState(false);
   const [followError, setFollowError] = useState("");
   const texts = LIST_TEXTS[list];
-  const canUnfollow = list === "following" && onFollowChange;
+  const isOwnProfile = Boolean(onFollowChange);
+  const canUnfollow = list === "following" && isOwnProfile;
 
   const changeFollow = async (followed: UserSummary, unfollow: boolean) => {
     setPendingUnfollow(null);
@@ -106,7 +118,9 @@ const FollowListModal = ({
           <p className="status-message">No se pudo cargar la lista.</p>
         )}
         {!loading && !error && data?.items.length === 0 && (
-          <p className="status-message">{texts.empty}</p>
+          <p className="status-message">
+            {isOwnProfile ? texts.ownEmpty : texts.empty}
+          </p>
         )}
         {!error && data && data.items.length > 0 && (
           <>
