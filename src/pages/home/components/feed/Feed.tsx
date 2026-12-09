@@ -28,9 +28,12 @@ const Feed = () => {
           <p className="status-message">No se pudieron cargar las reseñas.</p>
         )}
         {!loading && !error && data?.items.length === 0 && (
-          <p className="status-message">
-            Seguí usuarios o marcá favoritos para ver reseñas acá.
-          </p>
+          <>
+            <h2 className="feed-welcome-title">Bienvenido a BeatGround</h2>
+            <p className="status-message">
+              Seguí usuarios o marcá favoritos para ver reseñas acá.
+            </p>
+          </>
         )}
         {!error && data && data.items.length > 0 && (
           <>
