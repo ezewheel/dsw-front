@@ -1,0 +1,4 @@
+.session-expired-text {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}

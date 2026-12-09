@@ -6,6 +6,7 @@ import api, {
   isUnauthorized,
 } from "../api/client";
 import SuspendedAccountModal from "../components/suspendedAccountModal/SuspendedAccountModal";
+import SessionExpiredModal from "../components/sessionExpiredModal/SessionExpiredModal";
 import {
   login as loginRequest,
   logout as logoutRequest,
@@ -24,6 +25,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(() => getToken() !== null);
   const [suspended, setSuspended] = useState(false);
+  const [sessionExpired, setSessionExpired] = useState(false);
+  const hasSession = user !== null;
 
   useEffect(() => {
     const interceptor = api.interceptors.response.use(undefined, (error) => {
@@ -37,6 +40,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => api.interceptors.response.eject(interceptor);
   }, []);
+
+  useEffect(() => {
+    if (!hasSession) return;
+
+    const interceptor = api.interceptors.response.use(undefined, (error) => {
+      if (isUnauthorized(error)) {
+        logoutRequest();
+        setUser(null);
+        setSessionExpired(true);
+      }
+      return Promise.reject(error);
+    });
+
+    return () => api.interceptors.response.eject(interceptor);
+  }, [hasSession]);
 
   useEffect(() => {
     const storedToken = getToken();
@@ -89,6 +107,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       {children}
       {suspended && (
         <SuspendedAccountModal onClose={() => setSuspended(false)} />
+      )}
+      {sessionExpired && (
+        <SessionExpiredModal onClose={() => setSessionExpired(false)} />
       )}
     </AuthContext.Provider>
   );

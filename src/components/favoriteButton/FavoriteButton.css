@@ -1,0 +1,18 @@
+.favorite-button {
+  width: 100%;
+}
+
+.favorite-button .alert {
+  margin: 0 0 0.75rem;
+}
+
+.favorite-button-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.favorite-button-active .favorite-button-icon {
+  color: var(--accent);
+}

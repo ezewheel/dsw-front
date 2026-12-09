@@ -97,6 +97,16 @@ export const getLatestReviews = async (options: {
   return data;
 };
 
+export const getFeed = async (options: {
+  page: number;
+  pageSize: number;
+}): Promise<Page<ReviewWithEntity>> => {
+  const { data } = await api.get<Page<ReviewWithEntity>>("/interaction/feed", {
+    params: options,
+  });
+  return data;
+};
+
 export const getLatestReviewedTracks = async (
   limit: number = 5,
 ): Promise<ReviewedTrack[]> => {

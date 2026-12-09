@@ -8,6 +8,7 @@ import {
 import TrackList from "../../components/trackList/TrackList";
 import EntityReviews from "../../components/entityReviews/EntityReviews";
 import DetailHero from "../../components/detailHero/DetailHero";
+import FavoriteButton from "../../components/favoriteButton/FavoriteButton";
 import DetailMetaItem from "../../components/detailMetaItem/DetailMetaItem";
 import ReviewCallToAction from "../../components/reviewCallToAction/ReviewCallToAction";
 import NotFound from "../../components/notFound/NotFound";
@@ -90,6 +91,7 @@ const TrackPage = () => {
               {formatCount(track.ratingsCount, "reseña", "reseñas")}
             </DetailMetaItem>
           </div>
+          <FavoriteButton entityType="track" externalId={track.externalId} />
           <ReviewCallToAction ownReview={ownReview} />
         </DetailHero>
 

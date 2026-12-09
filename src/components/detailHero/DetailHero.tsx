@@ -9,7 +9,12 @@ type DetailHeroProps = {
   children?: ReactNode;
 };
 
-const DetailHero = ({ image, title, rating, children }: DetailHeroProps) => (
+const DetailHero = ({
+  image,
+  title,
+  rating,
+  children,
+}: DetailHeroProps) => (
   <header className="detail-hero">
     <div className="detail-hero-media">
       <img src={image} alt={title} className="detail-hero-img" />

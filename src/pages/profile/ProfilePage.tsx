@@ -13,6 +13,7 @@ import OwnReviews from "./components/ownReviews/OwnReviews";
 import ProfileHeader from "./components/profileHeader/ProfileHeader";
 import UserReviews from "./components/userReviews/UserReviews";
 import BanUserButton from "./components/banUserButton/BanUserButton";
+import FollowButton from "./components/followButton/FollowButton";
 import "./ProfilePage.css";
 
 const LoadingProfile = () => (
@@ -42,8 +43,9 @@ const OwnProfile = () => {
         >
           {profile && (
             <ProfileStats
-              reviewsCount={profile.interactionsCount}
-              createdAt={profile.createdAt}
+              user={profile}
+              onFollowChange={reloadProfile}
+              onFavoritesChange={reloadProfile}
             />
           )}
         </ProfileHeader>
@@ -99,10 +101,8 @@ const UserProfile = ({ id }: { id: string }) => {
     <div className="app-container profile-page">
       <div className="profile-overview">
         <ProfileHeader eyebrow="Perfil" nickname={user.nickname}>
-          <ProfileStats
-            reviewsCount={user.interactionsCount}
-            createdAt={user.createdAt}
-          />
+          <ProfileStats user={user} />
+          <FollowButton user={user} onChange={reload} />
           {canBan && (
             <BanUserButton user={user} onBanned={() => setBanned(true)} />
           )}

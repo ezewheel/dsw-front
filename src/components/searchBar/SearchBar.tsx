@@ -11,6 +11,7 @@ import { searchUsers } from "../../api/user";
 import { entityPath, searchPath, userPath } from "../../utils/routes";
 import type { SearchType } from "../../utils/search";
 import SearchTypeMenu from "../searchTypeMenu/SearchTypeMenu";
+import ResultItem from "../resultItem/ResultItem";
 import "./SearchBar.css";
 
 const SEARCH_LIMIT = 10;
@@ -139,32 +140,14 @@ function SearchBar() {
             <>
               <div className="searchbar-results-list">
                 {results.map((result) => (
-                  <Link
+                  <ResultItem
                     key={result.key}
-                    to={result.path}
-                    className="searchbar-result"
+                    path={result.path}
+                    image={result.image}
+                    title={result.title}
+                    meta={result.meta}
                     onClick={() => setOpen(false)}
-                  >
-                    {result.image ? (
-                      <img
-                        src={result.image}
-                        alt={`Portada de ${result.title}`}
-                      />
-                    ) : (
-                      <span
-                        className="searchbar-result-avatar"
-                        aria-hidden="true"
-                      >
-                        {result.title.charAt(0).toUpperCase()}
-                      </span>
-                    )}
-                    <div className="searchbar-result-info">
-                      <div className="searchbar-result-title">
-                        {result.title}
-                      </div>
-                      <div className="searchbar-result-meta">{result.meta}</div>
-                    </div>
-                  </Link>
+                  />
                 ))}
               </div>
 
