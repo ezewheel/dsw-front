@@ -53,7 +53,6 @@
   list-style: none;
   background: rgb(24 24 28 / 0.92);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 0.875rem;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
