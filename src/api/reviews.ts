@@ -17,6 +17,11 @@ export type ReviewedEntity = Omit<EntitySummary, "title" | "cover"> & {
 
 export type ReviewWithEntity = EntityReview & { entity: ReviewedEntity };
 
+export type DeletedReview = ReviewWithEntity & {
+  deletedAt: string;
+  deletedBy: UserSummary;
+};
+
 export type Page<T> = {
   items: T[];
   total: number;
@@ -104,6 +109,17 @@ export const getFeed = async (options: {
   const { data } = await api.get<Page<ReviewWithEntity>>("/interaction/feed", {
     params: options,
   });
+  return data;
+};
+
+export const getDeletedReviews = async (options: {
+  page: number;
+  pageSize: number;
+}): Promise<Page<DeletedReview>> => {
+  const { data } = await api.get<Page<DeletedReview>>(
+    "/interaction/reviews/deleted",
+    { params: options },
+  );
   return data;
 };
 

@@ -1,0 +1,13 @@
+.deleted-reviews {
+  scroll-margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.deleted-reviews-loading {
+  opacity: 0.5;
+}
+
+.deleted-reviews-detail {
+  font-size: 0.76rem;
+  color: var(--danger);
+}
