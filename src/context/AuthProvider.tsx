@@ -3,10 +3,12 @@ import { AuthContext } from "./auth-context";
 import api, {
   getToken,
   isAccountSuspended,
+  isServerUnavailable,
   isUnauthorized,
 } from "../api/client";
 import SuspendedAccountModal from "../components/suspendedAccountModal/SuspendedAccountModal";
 import SessionExpiredModal from "../components/sessionExpiredModal/SessionExpiredModal";
+import SessionUnverifiedModal from "../components/sessionUnverifiedModal/SessionUnverifiedModal";
 import {
   login as loginRequest,
   logout as logoutRequest,
@@ -26,6 +28,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(() => getToken() !== null);
   const [suspended, setSuspended] = useState(false);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [sessionUnverified, setSessionUnverified] = useState(false);
   const hasSession = user !== null;
 
   useEffect(() => {
@@ -69,7 +72,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         if (isSameSession()) setUser(currentUser);
       })
       .catch((error) => {
-        if (isSameSession() && isUnauthorized(error)) logoutRequest();
+        if (!isSameSession()) return;
+        if (isUnauthorized(error)) logoutRequest();
+        if (isServerUnavailable(error)) setSessionUnverified(true);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -110,6 +115,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       )}
       {sessionExpired && (
         <SessionExpiredModal onClose={() => setSessionExpired(false)} />
+      )}
+      {sessionUnverified && (
+        <SessionUnverifiedModal onClose={() => setSessionUnverified(false)} />
       )}
     </AuthContext.Provider>
   );

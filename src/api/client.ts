@@ -41,6 +41,10 @@ export const isNicknameTaken = (error: unknown): boolean =>
 export const isUnauthorized = (error: unknown): boolean =>
   axios.isAxiosError(error) && error.response?.status === 401;
 
+export const isServerUnavailable = (error: unknown): boolean =>
+  axios.isAxiosError(error) &&
+  (error.response === undefined || error.response.status >= 500);
+
 type ErrorResponse = {
   message?: string;
   errors?: { messages: string[] }[];
