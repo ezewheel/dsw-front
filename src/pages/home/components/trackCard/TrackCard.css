@@ -50,7 +50,6 @@
   border-radius: 999px;
   background: rgb(0 0 0 / 0.6);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .track-card-body {

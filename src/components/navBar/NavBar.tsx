@@ -72,6 +72,16 @@ function NavBar() {
                   >
                     Mi perfil
                   </Link>
+                  {user.role === "moderator" && (
+                    <Link
+                      to="/moderation"
+                      className="app-navbar-dropdown-item"
+                      role="menuitem"
+                      onClick={() => setShowDropdown(false)}
+                    >
+                      Moderación
+                    </Link>
+                  )}
                   <button
                     type="button"
                     className="app-navbar-dropdown-item"

@@ -9,8 +9,14 @@ export const saveToken = (token: string): void =>
 
 export const removeToken = (): void => localStorage.removeItem(TOKEN_KEY);
 
+const API_URL = import.meta.env.VITE_API_URL;
+
+if (!API_URL) {
+  console.error("Falta la variable de entorno VITE_API_URL");
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_URL,
 });
 
 api.interceptors.request.use((config) => {
@@ -34,6 +40,10 @@ export const isNicknameTaken = (error: unknown): boolean =>
 
 export const isUnauthorized = (error: unknown): boolean =>
   axios.isAxiosError(error) && error.response?.status === 401;
+
+export const isServerUnavailable = (error: unknown): boolean =>
+  axios.isAxiosError(error) &&
+  (error.response === undefined || error.response.status >= 500);
 
 type ErrorResponse = {
   message?: string;
