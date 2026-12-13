@@ -39,7 +39,7 @@ const NicknameInput = ({
       className={`form-feedback${error ? " form-feedback-visible" : ""}`}
       role={error ? "alert" : undefined}
     >
-      {error ?? "Ingresá un nickname."}
+      {error || "Ingresá un nickname."}
     </p>
   </>
 );
